@@ -33,3 +33,8 @@ aetherbank.db
 # JavaFX / temp
 *.log
 hs_err_pid*
+
+# Security - DO NOT COMMIT REAL CREDENTIALS
+application.properties
+application.properties.local
+.env

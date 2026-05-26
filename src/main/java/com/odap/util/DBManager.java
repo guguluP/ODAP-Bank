@@ -24,11 +24,9 @@ public class DBManager {
 
     private static Properties loadDbProperties() {
         Properties props = new Properties();
-        // 1. Try classpath application.properties
         try (InputStream is = DBManager.class.getResourceAsStream("/application.properties")) {
             if (is != null) props.load(is);
         } catch (Exception ignored) {}
-        // 2. Override with system properties / env vars (higher priority)
         String url = System.getProperty("odap.db.url",
                 System.getenv().getOrDefault("AETHERBANK_DB_URL", props.getProperty("db.url")));
         String user = System.getProperty("odap.db.user",
@@ -44,12 +42,19 @@ public class DBManager {
     public static synchronized Connection getConnection() throws SQLException {
         if (dataSource == null) {
             Properties dbProps = loadDbProperties();
-            String url = dbProps.getProperty("db.url", "jdbc:mysql://127.0.0.1:3306/odap?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true");
-            String user = dbProps.getProperty("db.user", "root");
-            String pass = dbProps.getProperty("db.password", "");
+            String url = dbProps.getProperty("db.url");
+            String user = dbProps.getProperty("db.user");
+            String pass = dbProps.getProperty("db.password");
+            
+            if (url == null || user == null || pass == null || pass.isEmpty()) {
+                log.error("FATAL: Database credentials not configured. Set AETHERBANK_DB_URL, AETHERBANK_DB_USER, and AETHERBANK_DB_PASSWORD environment variables, or configure in application.properties");
+                throw new RuntimeException("Database credentials not configured. See documentation for required environment variables.");
+            }
+            
+            String finalUrl = url + (url.contains("?") ? "&" : "?") + "serverTimezone=UTC";
             try {
                 com.zaxxer.hikari.HikariConfig cfg = new com.zaxxer.hikari.HikariConfig();
-                cfg.setJdbcUrl(url);
+                cfg.setJdbcUrl(finalUrl);
                 cfg.setUsername(user);
                 cfg.setPassword(pass);
                 cfg.setMaximumPoolSize(10);
@@ -58,14 +63,12 @@ public class DBManager {
                 cfg.setPoolName("OdapPool");
                 com.zaxxer.hikari.HikariDataSource ds = new com.zaxxer.hikari.HikariDataSource(cfg);
                 dataSource = ds;
-                // initialize using a fresh connection from the pool
                 try (Connection c = ds.getConnection()) {
                     initializeDatabase(c);
                 }
             } catch (Exception e) {
-                log.error("FATAL: Failed to initialize HikariCP/DataSource. URL used: {}", url);
-                log.error("Connection error details", e);
-                throw new RuntimeException("MySQL connection failed. See logs for details. Ensure MySQL is running and credentials are configured.", e);
+                log.error("FATAL: Failed to initialize HikariCP/DataSource. See logs for details.");
+                throw new RuntimeException("MySQL connection failed. Ensure MySQL is running and credentials are configured.", e);
             }
         }
         return dataSource.getConnection();

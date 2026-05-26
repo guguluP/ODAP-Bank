@@ -1,0 +1,7 @@
+# ODAP Bank - Database Configuration
+# Copy to application.properties and update with your credentials
+# This file should be excluded from version control (.gitignore)
+
+db.url=jdbc:mysql://127.0.0.1:3306/odap
+db.user=your_user
+db.password=your_password
