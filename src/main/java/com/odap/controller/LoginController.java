@@ -118,6 +118,11 @@ public class LoginController {
                 showError("Enter username and password");
                 return;
             }
+            if (com.odap.util.ErrorHandler.isLoginLocked(user)) {
+                long secs = com.odap.util.ErrorHandler.getRemainingLockoutSeconds(user);
+                showError("Account locked. Try again in " + (secs / 60) + " minutes");
+                return;
+            }
             User u = auth.login(user, pass);
             if (u != null) {
                 com.odap.util.SessionManager.getInstance().setCurrentUser(u);

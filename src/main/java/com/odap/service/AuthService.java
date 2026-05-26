@@ -5,6 +5,7 @@ import com.odap.dao.UserDAO;
 import com.odap.model.Account;
 import com.odap.model.User;
 import com.odap.util.DBManager;
+import com.odap.util.ErrorHandler;
 import org.mindrot.jbcrypt.BCrypt;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,10 +21,18 @@ public class AuthService {
     private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public User login(String username, String password) {
+        if (ErrorHandler.isLoginLocked(username)) {
+            log.warn("Login blocked due to lockout: {}", username);
+            return null;
+        }
+        
         java.util.Optional<User> uOpt = userDAO.findByUsername(username);
         if (uOpt.isPresent() && BCrypt.checkpw(password, uOpt.get().getPasswordHash())) {
+            ErrorHandler.resetFailedLogins(username);
             return uOpt.get();
         }
+        
+        ErrorHandler.recordFailedLogin(username);
         return null;
     }
 
