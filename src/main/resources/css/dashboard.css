@@ -1,0 +1,19 @@
+/* Dashboard specific - metric cards, charts */
+.metric-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.08), 16, 0.25, 0, 6);
+    -fx-padding: 16;
+    -fx-transition: all 160ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+.dark .metric-card {
+    -fx-background-color: #1E293B;
+}
+.metric-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(5,150,105,0.18), 22, 0.35, 0, 8);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+.dashboard-pie {
+    -fx-background-color: transparent;
+}

@@ -1,0 +1,6 @@
+/* Loans */
+.loan-slider {
+    -fx-pref-width: 300;
+}
+.dark .loan-slider {
+}

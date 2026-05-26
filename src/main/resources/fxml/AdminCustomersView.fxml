@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.admin.AdminCustomersController" spacing="12">
+    <padding><Insets top="12" left="16"/></padding>
+    <Label text="Customer Management" style="-fx-font-size: 20px; -fx-font-weight: 700;"/>
+    <HBox spacing="8">
+        <TextField fx:id="newName" promptText="Full name"/>
+        <TextField fx:id="newEmail" promptText="Email"/>
+        <Button text="Create Customer" styleClass="primary" onAction="#createCustomer"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.55" VBox.vgrow="ALWAYS">
+        <VBox>
+            <Label text="All Users" style="-fx-font-weight: 600;"/>
+            <TableView fx:id="userTable" VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <VBox spacing="8">
+            <Label text="Selected User's Accounts" style="-fx-font-weight: 600;"/>
+            <TableView fx:id="accountTable" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ComboBox fx:id="newAccountType" prefWidth="140"/>
+                <Button text="Create Account for User" onAction="#createAccountForUser"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+</VBox>

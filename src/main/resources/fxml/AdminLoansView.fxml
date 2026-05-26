@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.admin.AdminLoansController" spacing="12">
+    <padding><Insets top="12" left="16"/></padding>
+    <Label text="Loan Queue" style="-fx-font-size: 20px; -fx-font-weight: 700;"/>
+    <TableView fx:id="loanTable" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10">
+        <Button text="Approve + Credit" styleClass="primary" onAction="#approve"/>
+        <Button text="Deny" onAction="#deny"/>
+    </HBox>
+</VBox>

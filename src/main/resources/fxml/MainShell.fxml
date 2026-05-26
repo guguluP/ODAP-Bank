@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.MainShellController" fx:id="root" styleClass="shell-root">
+    <!-- Top Header -->
+    <top>
+        <HBox fx:id="headerBar" styleClass="header-bar" prefHeight="64" alignment="CENTER_LEFT" spacing="16">
+            <padding>
+                <Insets left="24" right="24"/>
+            </padding>
+            <Label text="ODAP Bank" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #059669;"/>
+            <Label text="RBI Guidelines Compliant (Demo)" style="-fx-font-size: 11px; -fx-text-fill: #64748b; -fx-padding: 4 10; -fx-background-color: #F1F5F9; -fx-background-radius: 6;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="8">
+                <Label fx:id="userBadge" style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                <Label fx:id="roleBadge" style="-fx-font-size: 11px; -fx-text-fill: white; -fx-background-color: #059669; -fx-padding: 2 8; -fx-background-radius: 999;"/>
+            </HBox>
+            <Button fx:id="themeToggle" style="-fx-background-color: transparent;" onAction="#toggleTheme">
+                <graphic>
+                    <FontIcon fx:id="themeIcon" iconLiteral="fas-sun" iconSize="18"/>
+                </graphic>
+            </Button>
+            <Button text="Logout" styleClass="nav-button" onAction="#logout"/>
+        </HBox>
+    </top>
+
+    <!-- Left Sidebar Nav -->
+    <left>
+        <VBox fx:id="sidebar" prefWidth="240" spacing="4" style="-fx-background-color: #F8FAFC; -fx-padding: 16 8;">
+            <Button fx:id="navDashboard" text="  Dashboard" styleClass="nav-button" onAction="#showDashboard" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-tachometer-alt" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navAccounts" text="  Accounts" styleClass="nav-button" onAction="#showAccounts" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-wallet" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navTransfer" text="  Transfer" styleClass="nav-button" onAction="#showTransfer" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-exchange-alt" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navBillPay" text="  Bill Pay" styleClass="nav-button" onAction="#showBillPay" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-file-invoice-dollar" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navLoans" text="  Loans" styleClass="nav-button" onAction="#showLoans" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-hand-holding-usd" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navHistory" text="  History" styleClass="nav-button" onAction="#showHistory" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-history" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navProfile" text="  Profile" styleClass="nav-button" onAction="#showProfile" maxWidth="Infinity" alignment="CENTER_LEFT">
+                <graphic><FontIcon iconLiteral="fas-user-circle" iconSize="16"/></graphic>
+            </Button>
+
+            <!-- Admin only -->
+            <Separator style="-fx-padding: 12 0;"/>
+            <Button fx:id="navAdminCustomers" text="  Customers" styleClass="nav-button" onAction="#showAdminCustomers" maxWidth="Infinity" alignment="CENTER_LEFT" visible="false" managed="false">
+                <graphic><FontIcon iconLiteral="fas-users" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navAdminTx" text="  All Transactions" styleClass="nav-button" onAction="#showAdminTransactions" maxWidth="Infinity" alignment="CENTER_LEFT" visible="false" managed="false">
+                <graphic><FontIcon iconLiteral="fas-list" iconSize="16"/></graphic>
+            </Button>
+            <Button fx:id="navAdminLoans" text="  Loan Queue" styleClass="nav-button" onAction="#showAdminLoans" maxWidth="Infinity" alignment="CENTER_LEFT" visible="false" managed="false">
+                <graphic><FontIcon iconLiteral="fas-tasks" iconSize="16"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Dynamic Content -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #F8FAFC; -fx-padding: 24;">
+        </StackPane>
+    </center>
+</BorderPane>

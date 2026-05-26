@@ -1,0 +1,16 @@
+/* Accounts card grid */
+.account-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.08), 16, 0.25, 0, 6);
+}
+.dark .account-card {
+    -fx-background-color: #1E293B;
+}
+.account-header {
+    -fx-background-color: #059669;
+    -fx-background-radius: 16 16 0 0;
+}
+.dark .account-header {
+    -fx-background-color: #10B981;
+}

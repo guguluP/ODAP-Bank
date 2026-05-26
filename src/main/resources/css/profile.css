@@ -1,0 +1,9 @@
+/* Profile */
+.profile-section {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+}
+.dark .profile-section {
+    -fx-background-color: #1E293B;
+}

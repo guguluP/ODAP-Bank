@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.TransferController" spacing="18" styleClass="transfer-root">
+    <padding><Insets top="16" left="24" right="24" bottom="16"/></padding>
+    <Label text="Transfer Funds" style="-fx-font-size: 22px; -fx-font-weight: 700;"/>
+    <VBox spacing="12" styleClass="card" maxWidth="520">
+        <ComboBox fx:id="fromCombo" promptText="From Account" prefWidth="480"/>
+        <TextField fx:id="toField" promptText="To (@payee or account id)" styleClass="input-field"/>
+        <TextField fx:id="amountField" promptText="Amount" styleClass="input-field"/>
+        <TextField fx:id="descField" promptText="Description (optional)" styleClass="input-field"/>
+        <Button fx:id="sendBtn" text="Send Transfer" styleClass="primary" prefWidth="200" onAction="#performTransfer"/>
+        <Label fx:id="statusLabel" style="-fx-text-fill: #059669;"/>
+    </VBox>
+</VBox>

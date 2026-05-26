@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.AccountsController" spacing="16" styleClass="accounts-root">
+    <padding><Insets top="12" left="12" right="12" bottom="12"/></padding>
+    <Label text="Your Accounts" style="-fx-font-size: 22px; -fx-font-weight: 700;"/>
+
+    <!-- New Account Creation for Users -->
+    <HBox fx:id="newAccountBar" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Open New Account:"/>
+        <ComboBox fx:id="accountTypeCombo" prefWidth="140"/>
+        <Button text="Open Account" onAction="#createNewAccount"/>
+    </HBox>
+
+    <FlowPane fx:id="cardsPane" hgap="20" vgap="20" prefWrapLength="900"/>
+</VBox>

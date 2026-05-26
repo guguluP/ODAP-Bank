@@ -1,0 +1,48 @@
+com.aetherbank:aetherbank:jar:1.0.0
++- org.openjfx:javafx-controls:jar:25:compile
+|  \- org.openjfx:javafx-controls:jar:mac-aarch64:25:compile
++- org.openjfx:javafx-fxml:jar:25:compile
+|  \- org.openjfx:javafx-fxml:jar:mac-aarch64:25:compile
++- org.openjfx:javafx-graphics:jar:25:compile
+|  +- org.openjfx:javafx-graphics:jar:mac-aarch64:25:compile
+|  \- org.openjfx:javafx-base:jar:25:compile
+|     \- org.openjfx:javafx-base:jar:mac-aarch64:25:compile
++- org.kordamp.ikonli:ikonli-javafx:jar:12.4.0:compile
+|  \- org.kordamp.ikonli:ikonli-core:jar:12.4.0:compile
++- org.kordamp.ikonli:ikonli-fontawesome6-pack:jar:12.4.0:compile
++- org.kordamp.ikonli:ikonli-materialdesign2-pack:jar:12.4.0:compile
++- org.controlsfx:controlsfx:jar:11.2.2:compile
++- com.mysql:mysql-connector-j:jar:9.0.0:compile
+|  \- com.google.protobuf:protobuf-java:jar:4.26.1:compile
++- com.zaxxer:HikariCP:jar:5.0.1:compile
+|  \- org.slf4j:slf4j-api:jar:2.0.0-alpha1:compile
++- org.mindrot:jbcrypt:jar:0.4:compile
++- org.apache.pdfbox:pdfbox:jar:3.0.3:compile
+|  +- org.apache.pdfbox:pdfbox-io:jar:3.0.3:compile
+|  +- org.apache.pdfbox:fontbox:jar:3.0.3:compile
+|  \- commons-logging:commons-logging:jar:1.3.3:compile
++- org.junit.jupiter:junit-jupiter:jar:5.11.0:test
+|  +- org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test
+|  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+|  |  +- org.junit.platform:junit-platform-commons:jar:1.11.0:test
+|  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+|  +- org.junit.jupiter:junit-jupiter-params:jar:5.11.0:test
+|  \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.0:test
+|     \- org.junit.platform:junit-platform-engine:jar:1.11.0:test
++- com.h2database:h2:jar:2.2.224:test
++- org.testcontainers:mysql:jar:1.19.0:test
+|  \- org.testcontainers:jdbc:jar:1.19.0:test
+|     \- org.testcontainers:database-commons:jar:1.19.0:test
+|        \- org.testcontainers:testcontainers:jar:1.19.0:test
+|           +- junit:junit:jar:4.13.2:test
+|           |  \- org.hamcrest:hamcrest-core:jar:1.3:test
+|           +- org.apache.commons:commons-compress:jar:1.23.0:test
+|           +- org.rnorth.duct-tape:duct-tape:jar:1.0.8:test
+|           |  \- org.jetbrains:annotations:jar:17.0.0:test
+|           +- com.github.docker-java:docker-java-api:jar:3.3.3:test
+|           |  \- com.fasterxml.jackson.core:jackson-annotations:jar:2.10.3:test
+|           \- com.github.docker-java:docker-java-transport-zerodep:jar:3.3.3:test
+|              +- com.github.docker-java:docker-java-transport:jar:3.3.3:test
+|              \- net.java.dev.jna:jna:jar:5.12.1:test
+\- ch.qos.logback:logback-classic:jar:1.4.11:compile
+   \- ch.qos.logback:logback-core:jar:1.4.11:compile

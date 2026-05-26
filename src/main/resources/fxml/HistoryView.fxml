@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.HistoryController" spacing="12">
+    <padding><Insets top="12" left="16" right="16" bottom="12"/></padding>
+    <Label text="Transaction History" style="-fx-font-size: 22px; -fx-font-weight: 700;"/>
+    <HBox spacing="10" styleClass="history-filter">
+        <TextField fx:id="searchField" promptText="Search description..." prefWidth="220" onKeyReleased="#applyFilters"/>
+        <ComboBox fx:id="typeFilter" prefWidth="140" onAction="#applyFilters"/>
+        <DatePicker fx:id="fromDate" onAction="#applyFilters"/>
+        <DatePicker fx:id="toDate" onAction="#applyFilters"/>
+        <Button text="Export CSV" onAction="#exportCSV"/>
+        <Button text="Export PDF" styleClass="primary" onAction="#exportPDF"/>
+    </HBox>
+    <TableView fx:id="txTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="110"/>
+            <TableColumn fx:id="colAmount" text="Amount" prefWidth="110"/>
+            <TableColumn fx:id="colDesc" text="Description" prefWidth="260"/>
+            <TableColumn fx:id="colCat" text="Category" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

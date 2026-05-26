@@ -1,0 +1,4 @@
+/* Transfer form */
+.transfer-form .input-field {
+    -fx-max-width: 320;
+}

@@ -1,0 +1,8 @@
+/* History table + filters */
+.history-filter {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+}
+.dark .history-filter {
+    -fx-background-color: #1E293B;
+}

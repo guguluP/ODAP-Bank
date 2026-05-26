@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.odap.controller.DashboardController" spacing="20" styleClass="dashboard-root">
+    <padding>
+        <Insets top="8" right="8" bottom="8" left="8"/>
+    </padding>
+
+    <!-- Greeting + total -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="greetingLabel" style="-fx-font-size: 22px; -fx-font-weight: 700;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <VBox alignment="CENTER_RIGHT">
+            <Label text="Total Balance" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+            <Label fx:id="totalBalanceLabel" style="-fx-font-size: 26px; -fx-font-weight: 700; -fx-text-fill: #059669;"/>
+        </VBox>
+    </HBox>
+
+    <!-- 4 Metric Cards -->
+    <HBox spacing="16" fx:id="metricsBox">
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Checking" style="-fx-font-size: 12px;"/>
+            <Label fx:id="checkingBalance" style="-fx-font-size: 20px; -fx-font-weight: 600;"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Savings" style="-fx-font-size: 12px;"/>
+            <Label fx:id="savingsBalance" style="-fx-font-size: 20px; -fx-font-weight: 600;"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="This Month Spent" style="-fx-font-size: 12px;"/>
+            <Label fx:id="monthSpent" style="-fx-font-size: 20px; -fx-font-weight: 600;"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Recent Tx" style="-fx-font-size: 12px;"/>
+            <Label fx:id="recentCount" style="-fx-font-size: 20px; -fx-font-weight: 600;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Charts row -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="420">
+            <Label text="Spending by Category" style="-fx-font-weight: 600; -fx-padding: 0 0 8 0;"/>
+            <PieChart fx:id="spendingPie" styleClass="dashboard-pie" prefHeight="260"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="420">
+            <Label text="Balance Trend (Last 6 mo)" style="-fx-font-weight: 600; -fx-padding: 0 0 8 0;"/>
+            <LineChart fx:id="balanceLine" style="-fx-padding: 4;" prefHeight="260">
+                <xAxis><NumberAxis label="Month" /></xAxis>
+                <yAxis><NumberAxis label="Balance" /></yAxis>
+            </LineChart>
+        </VBox>
+    </HBox>
+
+    <!-- Recent + Quick actions -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="480">
+            <Label text="Recent Activity" style="-fx-font-weight: 600;"/>
+            <ListView fx:id="recentList" prefHeight="180" style="-fx-background-color: transparent;"/>
+        </VBox>
+        <VBox styleClass="card" prefWidth="260" spacing="10">
+            <Label text="Quick Actions" style="-fx-font-weight: 600;"/>
+            <Button text="Make a Transfer" styleClass="primary" maxWidth="Infinity" onAction="#quickTransfer"/>
+            <Button text="Pay a Bill" styleClass="primary" maxWidth="Infinity" onAction="#quickBillPay"/>
+            <Button text="Apply for Loan" styleClass="primary" maxWidth="Infinity" onAction="#quickLoan"/>
+        </VBox>
+    </HBox>
+</VBox>

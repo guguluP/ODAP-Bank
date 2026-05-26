@@ -1,0 +1,8 @@
+/* Bill pay */
+.biller-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+}
+.dark .biller-card {
+    -fx-background-color: #1E293B;
+}

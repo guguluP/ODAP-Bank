@@ -1,0 +1,8 @@
+/* Shell styles - extends global */
+.header-bar {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 8, 0.2, 0, 2);
+}
+.dark .header-bar {
+    -fx-background-color: #1E293B;
+}

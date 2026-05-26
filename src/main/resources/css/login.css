@@ -1,0 +1,17 @@
+.login-root { -fx-background-color: #0F172A; }
+.login-left { 
+    -fx-background-color: linear-gradient(to bottom right, #0F172A, #1E3A5F);
+    -fx-alignment: center;
+}
+.login-logo { -fx-fill: white; -fx-font-size: 42px; -fx-font-weight: bold; }
+.login-right { -fx-background-color: white; -fx-background-radius: 24 0 0 24; }
+.input-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-padding: 10 14;
+}
+.dark .input-field {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #475569;
+}
