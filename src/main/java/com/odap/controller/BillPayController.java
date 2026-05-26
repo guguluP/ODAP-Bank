@@ -3,6 +3,7 @@ package com.odap.controller;
 import com.odap.model.Account;
 import com.odap.model.User;
 import com.odap.service.BankingService;
+import com.odap.util.AnimationUtils;
 import com.odap.util.CurrencyUtil;
 import com.odap.util.ThemeManager;
 import javafx.fxml.FXML;
@@ -43,8 +44,13 @@ public class BillPayController {
             card.setPrefWidth(110);
             card.setPrefHeight(70);
             card.setAlignment(Pos.CENTER);
+            
+            card.setOnMouseEntered(e -> card.setScaleX(1.05));
+            card.setOnMouseExited(e -> card.setScaleX(1.0));
+            
             card.setOnMouseClicked(e -> {
                 selectedBiller = b;
+                AnimationUtils.pulseSuccess(card);
                 resultLabel.setText("Selected: " + b);
             });
             Label l = new Label(b);

@@ -87,13 +87,6 @@ public class DashboardController {
 
         BigDecimal spent = spend.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        // === MAGIC: Animated counters + staggered entrance ===
-        totalBalanceLabel.setText(CurrencyUtil.format(0));
-        checkingBalance.setText(CurrencyUtil.format(0));
-        savingsBalance.setText(CurrencyUtil.format(0));
-        monthSpent.setText(CurrencyUtil.format(0));
-        recentCount.setText("0");
-
         AnimationUtils.animateMoneyCounter(totalBalanceLabel, 0, total.doubleValue(), 920);
         AnimationUtils.animateMoneyCounter(checkingBalance, 0, chk.doubleValue(), 780);
         AnimationUtils.animateMoneyCounter(savingsBalance, 0, sav.doubleValue(), 840);

@@ -27,6 +27,8 @@ public class AdminTransactionsController {
         TableColumn<Transaction, String> amtCol = new TableColumn<>("Amount");
         amtCol.setCellValueFactory(c -> new SimpleStringProperty(CurrencyUtil.format(c.getValue().getAmount())));
         txTable.getColumns().addAll(dateCol, typeCol, amtCol);
+        txTable.setFixedCellSize(48);
+        txTable.setCache(true);
         refresh();
     }
 

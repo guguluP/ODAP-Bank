@@ -45,4 +45,47 @@ public class AnimationUtils {
             i++;
         }
     }
+
+    public static void fadeInStaggeredWithSlide(javafx.scene.layout.Pane container, double delayStepMs) {
+        int i = 0;
+        for (Node child : container.getChildren()) {
+            child.setOpacity(0);
+            child.setTranslateY(20);
+            
+            FadeTransition ft = new FadeTransition(Duration.millis(400), child);
+            ft.setFromValue(0);
+            ft.setToValue(1);
+            ft.setDelay(Duration.millis(i * delayStepMs));
+            
+            TranslateTransition tt = new TranslateTransition(Duration.millis(400), child);
+            tt.setFromY(20);
+            tt.setToY(0);
+            tt.setDelay(Duration.millis(i * delayStepMs));
+            
+            new ParallelTransition(ft, tt).play();
+            i++;
+        }
+    }
+
+    public static void cardEntranceAnimation(javafx.scene.layout.Pane container) {
+        fadeInStaggeredWithSlide(container, 70);
+    }
+
+    public static void buttonPressEffect(Node button) {
+        ScaleTransition st = new ScaleTransition(Duration.millis(80), button);
+        st.setFromX(1.0);
+        st.setToX(0.95);
+        st.setFromY(1.0);
+        st.setToY(0.95);
+        st.play();
+    }
+
+    public static void buttonReleaseEffect(Node button) {
+        ScaleTransition st = new ScaleTransition(Duration.millis(100), button);
+        st.setFromX(0.95);
+        st.setToX(1.0);
+        st.setFromY(0.95);
+        st.setToY(1.0);
+        st.play();
+    }
 }

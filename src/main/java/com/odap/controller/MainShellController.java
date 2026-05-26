@@ -4,6 +4,7 @@ import com.odap.model.User;
 import com.odap.util.ThemeManager;
 import javafx.animation.FadeTransition;
 import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,6 +13,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -80,10 +82,30 @@ public class MainShellController {
         navMap.put(navAdminLoans, "AdminLoansView.fxml");
 
         for (Button b : navMap.keySet()) {
+            addButtonFeedback(b);
             b.setOnAction(e -> {
                 loadView(navMap.get(b), b);
             });
         }
+    }
+
+    private void addButtonFeedback(Button btn) {
+        btn.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(100), btn);
+            st.setFromX(1.0);
+            st.setToX(0.95);
+            st.setFromY(1.0);
+            st.setToY(0.95);
+            st.play();
+        });
+        btn.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(120), btn);
+            st.setFromX(0.95);
+            st.setToX(1.0);
+            st.setFromY(0.95);
+            st.setToY(1.0);
+            st.play();
+        });
     }
 
     private void setupUserBadge() {
@@ -95,10 +117,38 @@ public class MainShellController {
 
     private void setupThemeToggle() {
         updateThemeIcon();
-        themeToggle.setOnAction(e -> {
+        themeToggle.setOnAction(e -> animateThemeToggle());
+    }
+
+    private void animateThemeToggle() {
+        FadeTransition fadeOut = new FadeTransition(Duration.millis(150), contentArea.getScene().getRoot());
+        fadeOut.setFromValue(1.0);
+        fadeOut.setToValue(0.95);
+        
+        ScaleTransition scaleOut = new ScaleTransition(Duration.millis(150), contentArea.getScene().getRoot());
+        scaleOut.setFromX(1.0);
+        scaleOut.setToX(1.02);
+        scaleOut.setFromY(1.0);
+        scaleOut.setToY(1.02);
+        
+        ParallelTransition out = new ParallelTransition(fadeOut, scaleOut);
+        out.setOnFinished(ev -> {
             ThemeManager.getInstance().toggleTheme(contentArea.getScene());
             updateThemeIcon();
+            
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(200), contentArea.getScene().getRoot());
+            fadeIn.setFromValue(0.95);
+            fadeIn.setToValue(1.0);
+            
+            ScaleTransition scaleIn = new ScaleTransition(Duration.millis(200), contentArea.getScene().getRoot());
+            scaleIn.setFromX(1.02);
+            scaleIn.setToX(1.0);
+            scaleIn.setFromY(1.02);
+            scaleIn.setToY(1.0);
+            
+            new ParallelTransition(fadeIn, scaleIn).play();
         });
+        out.play();
     }
 
     private void updateThemeIcon() {

@@ -59,6 +59,8 @@ public class HistoryController {
 
         filtered = new FilteredList<>(master, p -> true);
         txTable.setItems(filtered);
+        txTable.setFixedCellSize(48);
+        txTable.setCache(true);
         searchField.textProperty().addListener((o,ov,nv) -> applyFilters());
     }
 
